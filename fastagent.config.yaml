@@ -1,0 +1,25 @@
+default_model: gemini-2.0-flash
+
+logger:
+  progress_display: true
+  show_chat: true
+  show_tools: true
+  truncate_tools: true
+
+mcp:
+  servers:
+    filesystem:
+      command: npx
+      args: [-y, '@modelcontextprotocol/server-filesystem', '.']
+ 
+    mongo:
+      command: npx
+      args:
+        [-y, mongodb-mcp-server, --connectionString, mongodb://localhost:27017/ResumeParser]
+ 
+
+    youtube:
+      command: C:\\Users\\VinayPonaganti\\OneDrive - Kodefast\\Desktop\\mcp2\\.venv\\Scripts\\mcp.exe
+      args: [run , C:\\Users\\VinayPonaganti\\OneDrive - Kodefast\\Desktop\\mcp2\\server\\youtube.py]
+
+    

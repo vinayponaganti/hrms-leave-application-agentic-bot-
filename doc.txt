@@ -1,0 +1,71 @@
+** Build an HRMS (Human Resource Management System) AI Agent Bot that automates HR workflows.
+
+
+Task: Leave Application Management — receiving, validating, processing, and responding to employee leave requests.
+
+agnet1: LeaveApplicationAgent
+
+
+overview:
+
+| Functionality                      | Description                                                                         | Example                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1. Leave Request Understanding**   | -> Accepts natural language leave messages from employees (chat, email, or HR portal). | -> I want to apply for sick leave from 14th to 16th Oct.” |
+| 2. leave Validation**              | -> Checks available leave balance, leave type, overlapping leaves, holidays, etc.      | -> Rejects if leave exceeds available quota.               |
+| 3. Manager Approval Workflow**     | -> Automatically routes the leave request to the reporting manager or department head. | -> Sends approval message to manager.                      |
+| 4. Notifications**                 | -> Notifies employee and HR of leave approval or rejection.                            | -> Your leave for 14–16 Oct has been approved.”           |
+| 5. Record Updating**               | -> Updates HRMS database or Google Sheet with approved/rejected leave.                 | -> Adds to employee leave records.                         |
+
+
+***System Architecture components***:
+
+Frontend: agent chat interface.
+
+backend framework: FastAPI backend with Agent Orchestration
+
+AI Models: Gemini / GPT for entity extraction & reasoning
+
+Database: MongoDB / PostgreSQL (for leave data & policy)[candidates data database].
+
+Notification: Email / Slack / Microsoft Teams integration
+
+*****workflow:
+Employee → HRMS Bot (Frontend) → LeaveApplicationAgent → 
+PolicyEngine → HRMS DB / API → ManagerApproval → Notifications
+
+
+22-10-2025
+today task : Data extractionn from MongoDB
+step 1:
+1.need to extract all emploayes related data from the mongodb.
+like: name, email, phone, reporting manager, leave balances.
+
+step2:
+1.preprocess the data for with needed employee details.
+
+step 3:
+- find out the  best way of sending data to the model.
+- process the records and creating embeddings for those.
+   1. need  to create embeddingds => used gemini embeddings
+   3. perfrom batch wise embeddins
+- store them into mongodb.
+- perform similarity search.
+
+
+step 4:
+1. create an agent name as leaveapplication agent:
+agent tasks:
+  1.conversation with user by genral questions.
+  2.provide queries to user about leave types
+  3.sanstion the leaves based on his leave application and leave balances.
+  4.sending message him we send your leave application to the manager. 
+
+step 5:
+1. create an fast api for this.
+
+step6:
+pending:
+1.records upadte after results
+2.session_id maintaince.
+3.include emp_id in the pydantic base model.
+4
